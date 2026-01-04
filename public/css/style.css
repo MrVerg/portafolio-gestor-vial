@@ -1,0 +1,1069 @@
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #3498db;
+    --success-color: #27ae60;
+    --bg-light: #f8f9fa;
+    --text-dark: #333;
+    --text-light: #ecf0f1;
+    --sidebar-width: 320px;
+    --details-width: 665px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+/* Sidebar Izquierdo */
+.sidebar {
+    width: var(--sidebar-width);
+    background: white;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.sidebar-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 25px;
+    /* Más padding */
+}
+
+.sidebar-header h2 {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.action-btn {
+    background: var(--success-color);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.4rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    margin-top: 15px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.stats-panel {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    /* Más espacio */
+    background: var(--bg-light);
+    border-bottom: 1px solid #eee;
+}
+
+.stat-card {
+    text-align: center;
+    flex: 1;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+.roads-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.road-item {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 6px;
+    margin-bottom: 5px;
+}
+
+.road-item:hover {
+    background: #f0f7ff;
+}
+
+.road-rol {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 4px;
+}
+
+.road-desc {
+    font-size: 0.9rem;
+    color: #666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Map Area */
+.map-container {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- SIDEBAR DERECHO (DETALLES) --- */
+.details-sidebar {
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--details-width);
+    background: white;
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(0);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.details-sidebar.hidden {
+    transform: translateX(100%);
+}
+
+.details-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.details-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.icon-btn.delete:hover {
+    background: #e74c3c;
+}
+
+.icon-btn.close-panel {
+    background: transparent;
+    font-size: 1.5rem;
+}
+
+.details-content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.status-badge {
+    display: inline-block;
+    background: #eaffee;
+    color: #27ae60;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid #bee5cd;
+}
+
+.info-group {
+    margin-bottom: 25px;
+}
+
+.info-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: #95a5a6;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.highlight-text {
+    font-size: 1.1em;
+    line-height: 1.5;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-box {
+    background: var(--bg-light);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.stat-box label {
+    display: block;
+    font-size: 0.75rem;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+}
+
+.stat-box span {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: #eee;
+    margin: 30px 0;
+}
+
+.mop-data-box {
+    margin-top: 15px;
+    background: #f8f9fa;
+    border-left: 4px solid var(--accent-color);
+    padding: 15px;
+    border-radius: 0 4px 4px 0;
+}
+
+.mop-data-box p {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.mop-data-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* Modal Simple para Formularios */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+.modal.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    position: relative;
+    padding: 0;
+    /* padding interno separado */
+}
+
+.modal-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 20px 25px;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-cancel {
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-save {
+    padding: 10px 20px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-save:hover {
+    background: #1a252f;
+}
+
+/* === COST CARDS (Expandibles) === */
+.cost-card {
+    margin-bottom: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s;
+}
+
+.cost-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.cost-card-header {
+    padding: 15px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    transition: background 0.2s;
+}
+
+.cost-card-header:hover {
+    opacity: 0.9;
+}
+
+.materiales-card .cost-card-header {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-left: 4px solid #2196f3;
+}
+
+.maquinarias-card .cost-card-header {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    border-left: 4px solid #ff9800;
+}
+
+.mano-obra-card .cost-card-header {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    border-left: 4px solid #4caf50;
+}
+
+.otros-card .cost-card-header {
+    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+    border-left: 4px solid #9e9e9e;
+}
+
+.card-icon {
+    font-size: 1.3rem;
+    margin-right: 10px;
+}
+
+.card-header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.card-total {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+}
+
+.expand-icon {
+    font-size: 0.9rem;
+    transition: transform 0.3s;
+    color: #666;
+}
+
+.expand-icon.expanded {
+    transform: rotate(180deg);
+}
+
+.cost-card-body {
+    padding: 0;
+    background: white;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s;
+}
+
+.cost-card-body.expanded {
+    max-height: 500px;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Tablas de items */
+.cost-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.cost-item:last-child {
+    border-bottom: none;
+}
+
+.cost-item-name {
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.cost-item-detail {
+    color: #666;
+    text-align: right;
+}
+
+.cost-item-total {
+    font-weight: 600;
+    color: var(--primary-color);
+    text-align: right;
+}
+
+/* Otros costos */
+.otros-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.otros-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 15px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.otros-row span:first-child {
+    color: #666;
+}
+
+.otros-row span:last-child {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cost-item {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .cost-item-detail {
+        text-align: left;
+    }
+}
+
+/* === ESTILOS ADICIONALES ELEGANTES === */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.section-title svg {
+    opacity: 0.7;
+}
+
+.financial-summary {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-label {
+    font-size: 0.85rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.summary-value {
+    font-size: 0.95rem;
+    color: var(--primary-color);
+    font-weight: 500;
+    text-align: right;
+    max-width: 60%;
+}
+
+.partida-text {
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.total-row {
+    background: linear-gradient(135deg, #e3f2fd 0%, #f5f5f5 100%);
+    margin: 15px -20px -20px -20px;
+    padding: 20px;
+    border-radius: 0 0 12px 12px;
+}
+
+.total-value {
+    font-size: 1.4rem !important;
+    font-weight: 700 !important;
+    color: #1976d2 !important;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-icon {
+    flex-shrink: 0;
+}
+
+.btn-add-item {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #666;
+}
+
+.btn-add-item:hover {
+    background: white;
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    transform: scale(1.05);
+}
+
+.expand-icon {
+    transition: transform 0.3s;
+    opacity: 0.6;
+}
+
+.expand-icon.expanded {
+    transform: rotate(180deg);
+}
+
+/* Botones de accion en items de costo */
+.cost-item-actions {
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.cost-item:hover .cost-item-actions {
+    opacity: 1;
+}
+
+.btn-item-action {
+    background: transparent;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.btn-item-action:hover {
+    background: #f0f0f0;
+}
+
+.btn-item-action.edit:hover {
+    color: var(--accent-color);
+}
+
+.btn-item-action.delete:hover {
+    color: #e74c3c;
+}
+
+/* Grid mejorado para items */
+.cost-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.cost-item:last-child {
+    border-bottom: none;
+}
+
+.cost-item-name {
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.cost-item-detail {
+    color: #666;
+    text-align: right;
+    font-size: 0.85rem;
+}
+
+.cost-item-total {
+    font-weight: 600;
+    color: var(--primary-color);
+    text-align: right;
+}
+
+/* Modal para agregar items */
+.item-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 4000;
+    backdrop-filter: blur(4px);
+}
+
+.item-modal.hidden {
+    display: none !important;
+}
+
+.item-modal-content {
+    background: white;
+    width: 90%;
+    max-width: 480px;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.item-modal-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-modal-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.item-modal-body {
+    padding: 25px;
+}
+
+.item-form-group {
+    margin-bottom: 18px;
+}
+
+.item-form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    color: #555;
+    font-weight: 500;
+}
+
+.item-form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.item-form-group input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+    outline: none;
+}
+
+.item-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.readonly-input {
+    background: #f5f5f5 !important;
+    color: #666 !important;
+    cursor: not-allowed;
+}
+
+/* Inline Editing Styles */
+.editable-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.btn-inline-edit {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #95a5a6;
+    padding: 2px 5px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    opacity: 0.6;
+}
+
+.editable-container:hover .btn-inline-edit,
+.status-container:hover .btn-inline-edit,
+.stats-grid div:hover .btn-inline-edit,
+.row-edit-header:hover .btn-inline-edit {
+    opacity: 1;
+    color: var(--accent-color);
+}
+
+.btn-inline-edit:hover {
+    background: #ecf0f1;
+}
+
+.inline-edit-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.inline-input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid var(--accent-color);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    min-width: 120px;
+}
+
+.inline-select {
+    padding: 6px 10px;
+    border: 1px solid var(--accent-color);
+    border-radius: 4px;
+    background: white;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.btn-save-inline,
+.btn-cancel-inline {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-save-inline {
+    color: var(--success-color);
+}
+
+.btn-save-inline:hover {
+    background: #e8f8f5;
+}
+
+.btn-cancel-inline {
+    color: #e74c3c;
+}
+
+.btn-cancel-inline:hover {
+    background: #fdedec;
+}
+
+/* Navigation Bar Styles */
+.app-nav {
+    display: flex;
+    background-color: var(--primary-color);
+    padding: 0 20px;
+    height: 50px;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-tab {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0 25px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+}
+
+.nav-tab:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-tab.active {
+    color: white;
+    border-bottom-color: var(--accent-color);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Adjust app container to account for nav bar */
+.app-container {
+    height: calc(100vh - 50px) !important;
+}
+
+/* Ensure dashboard container also respects nav bar */
+.dashboard-container {
+    height: calc(100vh - 50px) !important;
+    overflow-y: auto;
+}
+
+/* PDF Export Styles */
+.pdf-export-mode {
+    background: white !important;
+    color: black !important;
+    padding: 20px !important;
+    font-family: 'Times New Roman', serif !important;
+    /* Formal font */
+}
+
+.pdf-export-mode .status-container,
+.pdf-export-mode .details-actions,
+.pdf-export-mode .btn-inline-edit,
+.pdf-export-mode .btn-add-item,
+.pdf-export-mode .expand-icon,
+.pdf-export-mode .close-panel,
+.pdf-export-mode #pdfBtn,
+.pdf-export-mode #deleteBtn,
+.pdf-export-mode #editBtn,
+.pdf-export-mode .edit-actions {
+    display: none !important;
+}
+
+.pdf-export-mode .details-header h2 {
+    font-size: 24px;
+    border-bottom: 2px solid black;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    color: black !important;
+    text-align: center;
+}
+
+.pdf-export-mode .status-badge {
+    border: 1px solid #333;
+    background: none !important;
+    color: #333 !important;
+    font-weight: bold;
+    padding: 5px 10px;
+}
+
+.pdf-export-mode .info-group label,
+.pdf-export-mode .stat-box label {
+    color: #666 !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.pdf-export-mode .highlight-text {
+    font-size: 1.2rem;
+    color: black !important;
+}
+
+.pdf-export-mode .cost-card {
+    border: none !important;
+    box-shadow: none !important;
+    margin-bottom: 20px;
+    background: none !important;
+}
+
+.pdf-export-mode .cost-card-header {
+    background: none !important;
+    padding: 0 !important;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 10px;
+    pointer-events: none;
+}
+
+.pdf-export-mode .cost-card-body {
+    display: block !important;
+    /* Force expand */
+    padding: 0 !important;
+}
+
+.pdf-export-mode .cost-item {
+    border-bottom: 1px dotted #ccc;
+    padding: 5px 0;
+}
+
+.pdf-export-mode .cost-item:last-child {
+    border-bottom: none;
+}
+
+.pdf-export-mode .section-title {
+    font-size: 1.1rem;
+    color: black !important;
+    border-bottom: 1px solid black;
+    padding-bottom: 5px;
+    margin-top: 30px;
+}
+
+.pdf-export-mode .total-value {
+    color: black !important;
+    font-weight: bold;
+}
+
+.pdf-export-mode .divider {
+    border-top: 1px solid #000;
+    margin: 20px 0;
+}
+
+.pdf-export-mode .pdf-page-break {
+    page-break-before: always;
+    margin-top: 0 !important;
+    /* Reset margin since it's a new page */
+    padding-top: 20px;
+}

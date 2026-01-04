@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Red Vial Diguillín (v3)</title>
+    <link rel="stylesheet" href="css/style.css?v=20251222b">
+    <link rel="stylesheet" href="css/dashboard.css?v=20251222g">
+</head>
+
+<body>
+    <nav class="app-nav">
+        <a href="index.html" class="nav-tab">Visualizador</a>
+        <a href="dashboard.html" class="nav-tab active">Dashboard Analítico</a>
+    </nav>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <path d="M3 9h18M9 21V9" />
+                    </svg>
+                    Dashboard de Análisis
+                </h1>
+                <!-- Back button removed, served by top tabs -->
+                <button class="btn-back btn-report" id="exportPdfBtn" style="background: #e67e22; border: none;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                        <polyline points="10 9 9 9 8 9" />
+                    </svg>
+                    Reporte GG
+                </button>
+            </div>
+        </header>
+
+        <!-- Métricas Principales -->
+        <section class="metrics-section">
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    </svg>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-label">Total de Obras</div>
+                    <div class="metric-value" id="totalObras">0</div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-label">Inversión Total</div>
+                    <div class="metric-value" id="inversionTotal">$ 0</div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23" />
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-label">Promedio por Obra</div>
+                    <div class="metric-value" id="promedioObra">$ 0</div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-label">Kilómetros Totales</div>
+                    <div class="metric-value" id="kmTotales">0 km</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gráficos -->
+        <section class="charts-section">
+            <div class="chart-container">
+                <h2 class="chart-title">Distribución de Costos</h2>
+                <div class="chart-wrapper">
+                    <canvas id="costDistributionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h2 class="chart-title">Top 10 Obras por Presupuesto</h2>
+                <div class="chart-wrapper">
+                    <canvas id="topProjectsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de Obras -->
+        <section class="table-section">
+            <div class="table-header">
+                <h2>Todas las Obras</h2>
+                <div class="table-controls">
+                    <input type="text" id="tableSearch" placeholder="Buscar obra..." class="search-input">
+                    <select id="sortBy" class="sort-select">
+                        <option value="rol">Ordenar por ROL</option>
+                        <option value="nombre">Ordenar por Nombre</option>
+                        <option value="presupuesto">Ordenar por Presupuesto</option>
+                        <option value="km">Ordenar por Kilómetros</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="projects-table">
+                    <thead>
+                        <tr>
+                            <th>ROL</th>
+                            <th>Nombre del Proyecto</th>
+                            <th>Kilómetros</th>
+                            <th>Presupuesto</th>
+                            <th>Contratista</th>
+                            <th>Comuna</th>
+                        </tr>
+                    </thead>
+                    <tbody id="projectsTableBody">
+                        <!-- Rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button id="prevPage" class="pagination-btn">Anterior</button>
+                <span id="pageInfo">Página 1</span>
+                <button id="nextPage" class="pagination-btn">Siguiente</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/dashboard.js?v=20251222h"></script>
+</body>
+
+</html>

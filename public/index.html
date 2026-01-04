@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión Vial Geoespacial - Provincia de Diguillín</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="app-nav">
+        <a href="index.html" class="nav-tab active">Visualizador</a>
+        <a href="dashboard.html" class="nav-tab">Dashboard Analítico</a>
+    </nav>
+
+    <div class="app-container">
+        <!-- Sidebar - Inventario -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h2 style="margin:0;">Red Vial Diguillín</h2>
+                    <div style="display: flex; gap: 8px;">
+                        <!-- Dashboard button removed for new navigation tabs -->
+                        <button id="addBtn" class="action-btn" title="Agregar Nueva Obra">+</button>
+                    </div>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Buscar Rol (Ej. N-437)...">
+                </div>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <span class="stat-value" id="totalKms">0</span>
+                    <span class="stat-label">Kms Totales</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="totalObras">0</span>
+                    <span class="stat-label">Caminos</span>
+                </div>
+            </div>
+
+            <div class="roads-list" id="roadsList">
+                <div class="loading-spinner">Cargando inventario...</div>
+            </div>
+        </div>
+
+        <!-- Main Map Area -->
+        <div class="map-container" id="map"></div>
+
+        <!-- Detail Sidebar (Right) -->
+        <div class="details-sidebar hidden" id="detailsSidebar">
+            <div class="details-header">
+                <div class="row-edit-header" style="display: flex; align-items: center; gap: 10px;">
+                    <h2 id="detailRol">ROL N-XXX</h2>
+                    <button class="btn-inline-edit" onclick="inlineEdit('rol')" title="Editar Rol">✎</button>
+                </div>
+                <div class="details-actions">
+                    <button id="pdfBtn" class="icon-btn" title="Descargar PDF">📄</button>
+                    <!-- Edit button removed for inline editing -->
+                    <button id="deleteBtn" class="icon-btn delete" title="Eliminar">🗑</button>
+                    <button id="closeDetails" class="icon-btn close-panel">×</button>
+                </div>
+            </div>
+
+            <div class="details-content" id="printableArea">
+                <div class="status-container"
+                    style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                    <div id="statusBadge" class="status-badge">En Ejecución</div>
+                    <button class="btn-inline-edit" onclick="inlineEdit('estado')" title="Cambiar Estado">✎</button>
+                </div>
+
+                <div class="info-group">
+                    <label>Nombre del Proyecto</label>
+                    <div class="editable-container">
+                        <p id="detailNombre" class="highlight-text" style="flex:1; margin-bottom:0;">--</p>
+                        <button class="btn-inline-edit" onclick="inlineEdit('nombre')" title="Editar Nombre">✎</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <label>Longitud</label>
+                        <div style="display: flex; align-items: center; gap: 5px;">
+                            <span id="detailKm">0 km</span>
+                            <button class="btn-inline-edit" onclick="inlineEdit('km')" title="Editar Km">✎</button>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <label>Inicio</label>
+                        <div style="display: flex; align-items: center; gap: 5px;">
+                            <span id="detailFecha">--</span>
+                            <button class="btn-inline-edit" onclick="inlineEdit('fecha')"
+                                title="Editar Fecha">✎</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-group">
+                    <label>Contratista</label>
+                    <div class="editable-container">
+                        <p id="detailContratista" style="flex:1; margin-bottom:0;">--</p>
+                        <button class="btn-inline-edit" onclick="inlineEdit('contratista')"
+                            title="Editar Contratista">✎</button>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <h3>Información Oficial MOP</h3>
+                <div class="mop-data-box">
+                    <p><strong>Comuna:</strong> <span id="detailComuna">--</span></p>
+                    <p><strong>Carpeta:</strong> <span id="detailCarpeta">--</span></p>
+                    <p><strong>Región:</strong> <span id="detailRegion">--</span></p>
+                </div>
+
+                <hr class="divider">
+
+                <h3 class="section-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                    Resumen Financiero
+                </h3>
+                <div class="financial-summary">
+                    <div class="summary-row">
+                        <span class="summary-label">Item Presupuestario</span>
+                        <span id="detailItem" class="summary-value">--</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Partida</span>
+                        <span id="detailPartida" class="summary-value partida-text">--</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span class="summary-label">Total Neto</span>
+                        <span id="detailTotal" class="summary-value total-value">$ 0</span>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <h3 class="section-title pdf-page-break">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <path d="M3 9h18M9 21V9" />
+                    </svg>
+                    Desglose de Costos
+                </h3>
+
+                <!-- Card Materiales -->
+                <div class="cost-card materiales-card">
+                    <div class="cost-card-header" onclick="toggleCostCard('materiales')">
+                        <div class="card-title">
+                            <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="#2196f3" stroke-width="2">
+                                <path
+                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                                <line x1="12" y1="22.08" x2="12" y2="12" />
+                            </svg>
+                            <strong>Materiales</strong>
+                        </div>
+                        <div class="card-header-right">
+                            <span id="totalMateriales" class="card-total">$ 0</span>
+                            <button class="btn-add-item"
+                                onclick="event.stopPropagation(); openAddItemModal('materiales')"
+                                title="Agregar material">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                            </button>
+                            <svg class="expand-icon" id="materiales-icon" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="cost-card-body" id="materiales-body" style="display: none;">
+                        <div id="materialesList"></div>
+                    </div>
+                </div>
+
+                <!-- Card Maquinarias -->
+                <div class="cost-card maquinarias-card">
+                    <div class="cost-card-header" onclick="toggleCostCard('maquinarias')">
+                        <div class="card-title">
+                            <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="#ff9800" stroke-width="2">
+                                <circle cx="18.5" cy="17.5" r="2.5" />
+                                <circle cx="5.5" cy="17.5" r="2.5" />
+                                <path d="M15 17.5H8M3 17.5v-4l3-5h9l3 5v4" />
+                                <path d="M6 8V5a1 1 0 0 1 1-1h4" />
+                            </svg>
+                            <strong>Maquinarias</strong>
+                        </div>
+                        <div class="card-header-right">
+                            <span id="totalMaquinarias" class="card-total">$ 0</span>
+                            <button class="btn-add-item"
+                                onclick="event.stopPropagation(); openAddItemModal('maquinarias')"
+                                title="Agregar maquinaria">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                            </button>
+                            <svg class="expand-icon" id="maquinarias-icon" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="cost-card-body" id="maquinarias-body" style="display: none;">
+                        <div id="maquinariasList"></div>
+                    </div>
+                </div>
+
+                <!-- Card Mano de Obra -->
+                <div class="cost-card mano-obra-card">
+                    <div class="cost-card-header" onclick="toggleCostCard('manoObra')">
+                        <div class="card-title">
+                            <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="#4caf50" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                            <strong>Mano de Obra</strong>
+                        </div>
+                        <div class="card-header-right">
+                            <span id="totalManoObra" class="card-total">$ 0</span>
+                            <button class="btn-add-item" onclick="event.stopPropagation(); openAddItemModal('manoObra')"
+                                title="Agregar mano de obra">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                            </button>
+                            <svg class="expand-icon" id="manoObra-icon" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="cost-card-body" id="manoObra-body" style="display: none;">
+                        <div id="manoObraList"></div>
+                    </div>
+                </div>
+
+                <!-- Card Otros Costos -->
+                <div class="cost-card otros-card">
+                    <div class="cost-card-header" onclick="toggleCostCard('otros')">
+                        <div class="card-title">
+                            <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="#9e9e9e" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                                <polyline points="10 9 9 9 8 9" />
+                            </svg>
+                            <strong>Otros Costos</strong>
+                        </div>
+                        <div class="card-header-right">
+                            <svg class="expand-icon" id="otros-icon" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="cost-card-body" id="otros-body" style="display: none;">
+                        <div class="otros-content">
+                            <div class="otros-row">
+                                <span>Gastos Generales</span>
+                                <span id="gastosGenerales">$ 0</span>
+                            </div>
+                            <div class="otros-row">
+                                <span>Utilidades</span>
+                                <span id="utilidades">$ 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Formulario (Solo para Edición) -->
+    <div id="formModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="closeFormModal">&times;</span>
+            <div class="modal-header">
+                <h2 id="formTitle">Editar Obra</h2>
+            </div>
+            <div class="modal-body">
+                <form id="roadForm">
+                    <input type="hidden" id="editId">
+                    <div class="form-group">
+                        <label>Rol (ID)</label>
+                        <input type="text" id="editRol" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre Proyecto</label>
+                        <textarea id="editNombre" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Kilómetros</label>
+                        <input type="number" id="editKm" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contratista</label>
+                        <input type="text" id="editContratista">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Inicio</label>
+                        <input type="date" id="editFecha">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" id="cancelFormBtn">Cancelar</button>
+                        <button type="submit" class="btn-save">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para agregar/editar items de costos -->
+    <div id="itemModal" class="item-modal hidden">
+        <div class="item-modal-content">
+            <div class="item-modal-header">
+                <h3 id="itemModalTitle">Agregar Item</h3>
+                <button class="icon-btn close-panel" onclick="closeItemModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="item-modal-body">
+                <form id="itemForm">
+                    <input type="hidden" id="itemType">
+                    <input type="hidden" id="itemIndex" value="-1">
+
+                    <div class="item-form-group">
+                        <label id="itemNameLabel">Nombre</label>
+                        <input type="text" id="itemName" required placeholder="Nombre del item">
+                    </div>
+
+                    <div class="item-form-row">
+                        <div class="item-form-group">
+                            <label>Unidad</label>
+                            <input type="text" id="itemUnidad" required placeholder="Ej: lt, kg, HR">
+                        </div>
+                        <div class="item-form-group">
+                            <label id="itemCantidadLabel">Cantidad</label>
+                            <input type="number" id="itemCantidad" step="any" required placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="item-form-row">
+                        <div class="item-form-group">
+                            <label>Precio Unitario ($)</label>
+                            <input type="number" id="itemPrecio" step="any" required placeholder="0">
+                        </div>
+                        <div class="item-form-group">
+                            <label>Total ($)</label>
+                            <input type="text" id="itemTotalDisplay" readonly class="readonly-input">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" onclick="closeItemModal()">Cancelar</button>
+                        <button type="submit" class="btn-save">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

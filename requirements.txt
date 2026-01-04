@@ -1,0 +1,4 @@
+flask==3.0.0
+flask-cors==4.0.0
+# Optional: requests if used in mop_api.py (checking now, but safe to include)
+requests

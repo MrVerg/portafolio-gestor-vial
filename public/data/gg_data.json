@@ -1,0 +1,418 @@
+{
+    "items": [
+        {
+            "item": "1",
+            "description": "BOLETAS Y SEGUROS",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 0
+        },
+        {
+            "item": "1.1",
+            "description": "Boleta fiel cumplimiento de contrato",
+            "unit": "Uni",
+            "qty": 1.0,
+            "price": 1105069.7666363332,
+            "total": 1105069.7666363332
+        },
+        {
+            "item": "1.2",
+            "description": "Seguro de responsabilidad civil ante terceros",
+            "unit": "Uni",
+            "qty": 1.0,
+            "price": 1455949.469092126,
+            "total": 1455949.469092126
+        },
+        {
+            "item": "1.3",
+            "description": "Garantía adicional fiel cumplimiento",
+            "unit": "Uni",
+            "qty": 1.0,
+            "price": 11100000.0,
+            "total": 11100000.0
+        },
+        {
+            "item": "",
+            "description": "Subtotal",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 13661019.23572846
+        },
+        {
+            "item": "2",
+            "description": "OBRAS Y TRABAJOS PREVIOS",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 0
+        },
+        {
+            "item": "2.1",
+            "description": "Instalación de Faenas",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 4666667.0,
+            "total": 14000001.0
+        },
+        {
+            "item": "2.2",
+            "description": "Letrero Obras",
+            "unit": "Uni",
+            "qty": 1.0,
+            "price": 3500000.0,
+            "total": 3500000.0
+        },
+        {
+            "item": "",
+            "description": "Subtotal",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 17500001.0
+        },
+        {
+            "item": "3",
+            "description": "PLANOS Y LABORATORIO",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 0
+        },
+        {
+            "item": "3.1",
+            "description": "Laboratorio",
+            "unit": "MES",
+            "qty": 3.0,
+            "price": 2500000.0,
+            "total": 7500000.0
+        },
+        {
+            "item": "",
+            "description": "Subtotal",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 7500000.0
+        },
+        {
+            "item": "4",
+            "description": "PERSONAL DE OBRA",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 0
+        },
+        {
+            "item": "4.1",
+            "description": "Jefe Residente",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 3733333.0,
+            "total": 11199999.0
+        },
+        {
+            "item": "4.2",
+            "description": "Profecional PAC",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 1820000.0,
+            "total": 5460000.0
+        },
+        {
+            "item": "4.3",
+            "description": "Prevencionista de Riesgos",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 1960000.0,
+            "total": 5880000.0
+        },
+        {
+            "item": "4.4",
+            "description": "Topógrafo",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 1400000.0,
+            "total": 4200000.0
+        },
+        {
+            "item": "4.5",
+            "description": "Encargado Laboratorio (Laboratorista Vial Clase \"A ó B\")",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 2660000.0,
+            "total": 7980000.0
+        },
+        {
+            "item": "4.6",
+            "description": "Jefe de Obras",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 1680000.0,
+            "total": 5040000.0
+        },
+        {
+            "item": "4.7",
+            "description": "Jornales",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 1540000.0,
+            "total": 4620000.0
+        },
+        {
+            "item": "4.8",
+            "description": "Administrativo",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 1260000.0,
+            "total": 3780000.0
+        },
+        {
+            "item": "4.9",
+            "description": "Ambiental",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 1050000.0,
+            "total": 3150000.0
+        },
+        {
+            "item": "4.1",
+            "description": "Participación ciudadana",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 1050000.0,
+            "total": 3150000.0
+        },
+        {
+            "item": "",
+            "description": "Subtotal",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 54459999.0
+        },
+        {
+            "item": "5",
+            "description": "MOVILIZACIÓN",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 0
+        },
+        {
+            "item": "5.1",
+            "description": "Camioneta",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 2600000.0,
+            "total": 7800000.0
+        },
+        {
+            "item": "5.2",
+            "description": "Camion 3/4",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 3500000.0,
+            "total": 10500000.0
+        },
+        {
+            "item": "",
+            "description": "Subtotal",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 18300000.0
+        },
+        {
+            "item": "6",
+            "description": "SERVICIOS",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 0
+        },
+        {
+            "item": "6.1",
+            "description": "Celular",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 70000.0,
+            "total": 210000.0
+        },
+        {
+            "item": "6.2",
+            "description": "Internet",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 60000.0,
+            "total": 180000.0
+        },
+        {
+            "item": "6.3",
+            "description": "Servicios Basicos",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 900000.0,
+            "total": 2700000.0
+        },
+        {
+            "item": "",
+            "description": "Subtotal",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 3090000.0
+        },
+        {
+            "item": "7",
+            "description": "OTROS",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 0
+        },
+        {
+            "item": "7.1",
+            "description": "Señalización",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 1000000.0,
+            "total": 3000000.0
+        },
+        {
+            "item": "7.2",
+            "description": "Elementos de Seguridad",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 1000000.0,
+            "total": 3000000.0
+        },
+        {
+            "item": "7.4",
+            "description": "Libro Digital",
+            "unit": "Mes",
+            "qty": 5.0,
+            "price": 250000.0,
+            "total": 1250000.0
+        },
+        {
+            "item": "7.5",
+            "description": "Registro Fotografico",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 80000.0,
+            "total": 240000.0
+        },
+        {
+            "item": "7.6",
+            "description": "Pensiones",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 3276000.0,
+            "total": 9828000.0
+        },
+        {
+            "item": "7.7",
+            "description": "Petroleo",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 2000000.0,
+            "total": 6000000.0
+        },
+        {
+            "item": "7.8",
+            "description": "Colaciones",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 1260000.0,
+            "total": 3780000.0
+        },
+        {
+            "item": "7.9",
+            "description": "Costo Oficina Central",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 5000000.0,
+            "total": 15000000.0
+        },
+        {
+            "item": "7.10",
+            "description": "Baños químicos",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 200000.0,
+            "total": 600000.0
+        },
+        {
+            "item": "7.11",
+            "description": "Auditoría",
+            "unit": "Unidad",
+            "qty": 1.0,
+            "price": 400000.0,
+            "total": 400000.0
+        },
+        {
+            "item": "7.12",
+            "description": "Baliza",
+            "unit": "Unidad",
+            "qty": 1.0,
+            "price": 500000.0,
+            "total": 500000.0
+        },
+        {
+            "item": "7.13",
+            "description": "Caja chica",
+            "unit": "Mes",
+            "qty": 3.0,
+            "price": 700000.0,
+            "total": 2100000.0
+        },
+        {
+            "item": "",
+            "description": "Subtotal",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 45698000.0
+        },
+        {
+            "item": "",
+            "description": "% GASTOS GENERALES c/r CD",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 0.9346269597642713
+        },
+        {
+            "item": "",
+            "description": "% UTILIDADES c/r CD",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 0.4667037919452358
+        },
+        {
+            "item": "",
+            "description": "NETO",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 411623953.8917284
+        },
+        {
+            "item": "",
+            "description": "IVA 19%",
+            "unit": "",
+            "qty": 0,
+            "price": 0,
+            "total": 78208551.0
+        }
+    ],
+    "totals": {
+        "VALOR TOTAL COSTO DIRECTO (CD)": 0,
+        "VALOR TOTAL GASTOS GENERALES": 0,
+        "VALOR TOTAL UTILIDADES": 0,
+        "TOTAL OFERTA": 0
+    }
+}
